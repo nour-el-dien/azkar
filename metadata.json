@@ -1,0 +1,6 @@
+{
+  "name": "أذكاري",
+  "description": "تطبيق إسلامي متكامل يعمل دون إنترنت للأذكار اليومية، مواقيت الصلاة الفلكية، اتجاه القبلة، المسبحة الإلكترونية، والتنبيهات.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

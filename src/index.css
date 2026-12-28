@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Amiri", "Traditional Arabic", Georgia, serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-tonal: var(--bg-surface-tonal);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-outline: var(--border-outline);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-ink-muted);
+  --color-emerald-brand: var(--accent-emerald);
+  --color-emerald-container: var(--accent-emerald-container);
+  --color-emerald-ink: var(--accent-emerald-ink);
+  --color-brass: var(--accent-brass);
+  --color-brass-soft: var(--accent-brass-soft);
+}
+
+:root {
+  --bg-canvas: #F5F7F6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-tonal: #EAF0EC;
+  --bg-surface-elevated: #FFFFFF;
+  --border-outline: #DCE4DF;
+  --text-ink: #121D17;
+  --text-ink-muted: #4D5E56;
+  --accent-emerald: #0F5132;
+  --accent-emerald-container: #D5E8DE;
+  --accent-emerald-ink: #FFFFFF;
+  --accent-brass: #966F2E;
+  --accent-brass-soft: #F3ECDD;
+}
+
+.dark {
+  --bg-canvas: #0B120F;
+  --bg-surface: #131D18;
+  --bg-surface-tonal: #1A2721;
+  --bg-surface-elevated: #18241E;
+  --border-outline: #26372E;
+  --text-ink: #EDF3EF;
+  --text-ink-muted: #98AAA0;
+  --accent-emerald: #68C798;
+  --accent-emerald-container: #1A3A2B;
+  --accent-emerald-ink: #0B1E14;
+  --accent-brass: #D4B26C;
+  --accent-brass-soft: #2A2416;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  .font-dhikr {
+    font-family: var(--font-display);
+    line-height: 2.05;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
